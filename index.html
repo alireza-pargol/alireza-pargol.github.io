@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alireza Pargol · AI Engineer: Speech, LLMs & Production Backends</title>
+<meta name="description" content="Alireza Pargol is an AI engineer based in Germany. He builds Persian speech recognition, voice bots, multi-tenant RAG platforms and production Python backends.">
+<meta name="author" content="Alireza Pargol">
+<link rel="canonical" href="https://alireza-pargol.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alireza Pargol · AI Engineer">
+<meta property="og:description" content="Speech AI, LLM/RAG platforms and production backends: from fine-tuning a 600M-parameter ASR model to shipping it behind a phone line.">
+<meta property="og:url" content="https://alireza-pargol.github.io/">
+<meta property="og:image" content="https://github.com/alireza-pargol.png?size=600">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2307090f'/><g fill='%238b5cf6'><rect x='12' y='26' width='5' height='12' rx='2.5'/><rect x='21' y='18' width='5' height='28' rx='2.5'/><rect x='30' y='10' width='5' height='44' rx='2.5'/><rect x='39' y='20' width='5' height='24' rx='2.5'/><rect x='48' y='28' width='5' height='8' rx='2.5'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Alireza Pargol","jobTitle":"AI Engineer","worksFor":{"@type":"Organization","name":"Aminraay"},"address":{"@type":"PostalAddress","addressCountry":"DE"},"url":"https://alireza-pargol.github.io/","sameAs":["https://github.com/alireza-pargol","https://www.linkedin.com/in/alireza-pargol/"],"knowsAbout":["Speech recognition","Text-to-speech","Large language models","Retrieval-augmented generation","FastAPI","Django","Docker"]}
+</script>
+<style>
+:root{
+  --bg:#07090f;--bg2:#0d111c;--card:#0f1422;--card2:#121a2c;--line:#1c2438;--line2:#263150;
+  --text:#e8eaf0;--muted:#8d97ad;--dim:#5b6580;
+  --v:#8b5cf6;--b:#3b82f6;--c:#22d3ee;--g:#34d399;
+  --max:1140px;--r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",monospace}
+::selection{background:rgba(139,92,246,.4)}
+
+/* backdrop */
+.grid-bg{position:fixed;inset:0;z-index:-2;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.35}
+.orb{position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none}
+.orb.a{width:560px;height:560px;background:rgba(124,58,237,.22);top:-180px;right:-120px}
+.orb.b{width:480px;height:480px;background:rgba(34,211,238,.10);top:40vh;left:-200px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(7,9,15,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+.logo .bars{display:flex;gap:2px;align-items:center;height:18px}
+.logo .bars i{width:3px;border-radius:2px;background:linear-gradient(var(--v),var(--b));animation:eq 1.2s ease-in-out infinite}
+.logo .bars i:nth-child(1){height:40%;animation-delay:-.2s}.logo .bars i:nth-child(2){height:80%;animation-delay:-.5s}.logo .bars i:nth-child(3){height:100%;animation-delay:-.8s}.logo .bars i:nth-child(4){height:60%;animation-delay:-.1s}
+@keyframes eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+nav ul{display:flex;gap:30px;list-style:none;font-size:.93rem;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+.nav-cta{font-size:.88rem;font-weight:600;padding:8px 16px;border-radius:10px;border:1px solid var(--line2);background:var(--card)}
+.nav-cta:hover{border-color:var(--v)}
+
+/* hero */
+.hero{padding:96px 0 40px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:.84rem;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:6px 14px 6px 8px;background:rgba(13,17,28,.8);margin-bottom:26px}
+.pill .live{display:inline-flex;align-items:center;gap:6px;background:rgba(52,211,153,.12);color:var(--g);padding:2px 10px;border-radius:999px;font-weight:600;font-size:.78rem}
+.pill .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+h1{font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:1.04;letter-spacing:-.045em;font-weight:900}
+.grad{background:linear-gradient(95deg,#a78bfa 0%,var(--b) 50%,var(--c) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.16rem;color:var(--muted);margin:24px 0 34px;max-width:590px}
+.lead b{color:var(--text);font-weight:600}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:.95rem;transition:.2s}
+.btn svg{width:18px;height:18px}
+.btn.primary{background:linear-gradient(95deg,var(--v),var(--b));color:#fff;box-shadow:0 8px 30px -12px rgba(139,92,246,.8)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px -12px rgba(139,92,246,.9)}
+.btn.ghost{border:1px solid var(--line2);background:rgba(15,20,34,.7)}
+.btn.ghost:hover{border-color:var(--v)}
+
+/* hero visual */
+.visual{position:relative}
+.photo{position:relative;width:100%;max-width:380px;margin-left:auto;aspect-ratio:1/1.08;border-radius:28px;overflow:hidden;border:1px solid var(--line2)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,9,15,.92))}
+.photo .wave{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;display:flex;align-items:center;gap:12px;background:rgba(13,17,28,.78);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:14px;padding:10px 14px}
+.photo .wave canvas{flex:1;height:36px;width:100%}
+.photo .wave .mic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--v),var(--b));flex:none}
+.photo .wave .mic svg{width:16px;height:16px;color:#fff}
+.transcript{position:absolute;left:-36px;top:26px;z-index:3;background:rgba(13,17,28,.92);backdrop-filter:blur(10px);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;font-size:.8rem;max-width:250px;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+.transcript .lbl{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--c);margin-bottom:4px;display:flex;justify-content:space-between;gap:10px}
+.transcript .fa{direction:rtl;font-size:.95rem;min-height:1.5em;color:var(--text)}
+.transcript .fa::after{content:"▍";color:var(--v);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.halo{position:absolute;inset:-20px -20px -20px 10%;background:radial-gradient(closest-side,rgba(139,92,246,.35),transparent);z-index:-1;filter:blur(10px)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:56px 0 20px}
+.stat{background:rgba(13,17,28,.92);padding:24px 26px}
+.stat b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.03em}
+.stat span{color:var(--muted);font-size:.88rem}
+
+/* sections */
+section{padding:90px 0 40px}
+.eyebrow{font-family:"JetBrains Mono",monospace;color:var(--v);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--v)}
+h2{font-size:clamp(1.9rem,3.8vw,2.7rem);letter-spacing:-.035em;margin:12px 0 14px;font-weight:800;line-height:1.15}
+.sub{color:var(--muted);max-width:640px;margin-bottom:40px;font-size:1.04rem}
+
+/* pipeline */
+.pipe{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;margin-bottom:22px;overflow-x:auto}
+.pipe-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px;flex-wrap:wrap}
+.pipe-title h3{font-size:1.05rem}
+.pipe-title span{font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--dim)}
+.flow{display:flex;align-items:stretch;gap:0;min-width:820px}
+.node{flex:1;background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:14px 12px;text-align:center;position:relative}
+.node .k{font-size:1.25rem;margin-bottom:4px}
+.node b{display:block;font-size:.86rem}
+.node small{display:block;color:var(--muted);font-size:.74rem;line-height:1.35;margin-top:3px;font-family:"JetBrains Mono",monospace}
+.node.hl{border-color:rgba(139,92,246,.7);background:linear-gradient(180deg,rgba(139,92,246,.16),var(--card2))}
+.arrow{width:34px;flex:none;position:relative;align-self:center;height:2px;background:var(--line2);overflow:hidden}
+.arrow::after{content:"";position:absolute;top:0;left:-40%;width:40%;height:100%;background:linear-gradient(90deg,transparent,var(--c),transparent);animation:flow 1.6s linear infinite}
+@keyframes flow{to{left:100%}}
+
+/* featured AI cards */
+.ai-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(139,92,246,.55);transform:translateY(-3px)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.10),transparent 40%);opacity:0;transition:.3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.span3{grid-column:span 3}.span2{grid-column:span 2}.span4{grid-column:span 4}.span6{grid-column:span 6}
+.card .meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.tagl{font-family:"JetBrains Mono",monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:999px;border:1px solid}
+.t-speech{color:var(--c);border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.07)}
+.t-llm{color:#c4b5fd;border-color:rgba(139,92,246,.4);background:rgba(139,92,246,.08)}
+.t-sec{color:#fca5a5;border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.07)}
+.t-prod{color:var(--g);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.07)}
+.big-num{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--dim)}
+.card h3{font-size:1.3rem;letter-spacing:-.02em;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.96rem}
+.card ul{list-style:none;margin:16px 0 18px;display:grid;gap:7px}
+.card li{color:var(--muted);font-size:.92rem;padding-left:20px;position:relative}
+.card li::before{content:"›";position:absolute;left:4px;color:var(--v);font-weight:700}
+.card li b{color:var(--text);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.chip{font-family:"JetBrains Mono",monospace;font-size:.74rem;padding:4px 9px;border-radius:7px;background:rgba(255,255,255,.03);color:#b4bdd3;border:1px solid var(--line2)}
+.card.flex{display:flex;flex-direction:column}
+.kpi{display:flex;gap:26px;margin:18px 0 4px;flex-wrap:wrap}
+.kpi div b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
+.kpi div span{font-size:.78rem;color:var(--muted)}
+.hero-card{background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(34,211,238,.05) 60%),var(--card)}
+
+/* product grid */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{font:inherit;font-size:.86rem;color:var(--muted);background:var(--card);border:1px solid var(--line2);padding:7px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--text)}
+.filters button.on{color:#fff;background:linear-gradient(95deg,var(--v),var(--b));border-color:transparent}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;transition:.25s}
+.prod:hover{border-color:rgba(139,92,246,.5);transform:translateY(-2px)}
+.prod.hide{display:none}
+.prod .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.15rem;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(59,130,246,.14));margin-bottom:14px;border:1px solid var(--line2)}
+.prod h4{font-size:1.05rem;margin-bottom:6px}
+.prod p{color:var(--muted);font-size:.9rem;margin-bottom:16px;flex:1}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.st h4{font-size:.98rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+
+/* oss */
+.oss{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.repo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:.2s}
+.repo:hover{border-color:var(--v)}
+.repo b{font-family:"JetBrains Mono",monospace;font-size:.92rem;display:flex;align-items:center;gap:8px}
+.repo p{color:var(--muted);font-size:.86rem;margin:6px 0 10px}
+.repo .lang{font-size:.78rem;color:var(--dim);display:flex;align-items:center;gap:6px}
+.repo .lang i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* principles */
+.princ{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pr{border-left:2px solid var(--v);padding:4px 0 4px 18px}
+.pr b{display:block;margin-bottom:4px}
+.pr p{color:var(--muted);font-size:.93rem}
+
+/* contact */
+.contact{text-align:center;background:radial-gradient(800px circle at 50% 0%,rgba(124,58,237,.25),transparent 60%),var(--card);border:1px solid var(--line2);border-radius:28px;padding:72px 24px;margin-top:20px}
+.contact p{color:var(--muted);max-width:560px;margin:0 auto 32px;font-size:1.06rem}
+.contact .btns{justify-content:center}
+footer{padding:44px 0;color:var(--dim);font-size:.86rem;border-top:1px solid var(--line);margin-top:90px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:60px;gap:40px}
+  .photo{margin:0 auto;max-width:340px}
+  .transcript{left:0;top:-14px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .ai-grid{grid-template-columns:minmax(0,1fr)}
+  .span2,.span3,.span4,.span6{grid-column:auto}
+  .prod-grid,.oss{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stack{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .princ{grid-template-columns:minmax(0,1fr)}
+  nav ul{display:none}
+}
+@media (max-width:600px){
+  .prod-grid,.oss,.stack{grid-template-columns:minmax(0,1fr)}
+  .stat b{font-size:1.6rem}
+  .stat{padding:18px}
+  .card{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><span class="bars"><i></i><i></i><i></i><i></i></span>alireza pargol</a>
+    <ul>
+      <li><a href="#ai">AI Work</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#oss">Open Source</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="pill"><span class="live">Available</span> AI Engineer @ Aminraay · Germany 🇩🇪</div>
+      <h1>I teach machines<br>to <span class="grad">listen, understand<br>&amp; answer.</span></h1>
+      <p class="lead">I'm Alireza, an AI engineer who works across the whole stack: from <b>fine-tuning a 600M-parameter speech recognition model</b>, to <b>RAG platforms and voice bots</b> that answer real customers, to the <b>production backends</b> they run on.</p>
+      <div class="btns">
+        <a class="btn primary" href="#ai">Explore my work →</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/alireza-pargol/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/alireza-pargol" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+      </div>
+    </div>
+    <div class="visual">
+      <div class="halo"></div>
+      <div class="transcript">
+        <div class="lbl"><span>● ASR · fa-IR</span><span id="conf">0.97</span></div>
+        <div class="fa" id="fa"></div>
+      </div>
+      <div class="photo">
+        <img src="https://github.com/alireza-pargol.png?size=760" alt="Portrait of Alireza Pargol">
+        <div class="wave">
+          <div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+          <canvas id="wave"></canvas>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats reveal">
+    <div class="stat"><b class="grad" data-count="600" data-suffix="M">0</b><span>parameters in the speech model I fine-tuned</span></div>
+    <div class="stat"><b class="grad" data-count="15" data-suffix="+">0</b><span>production systems designed &amp; shipped</span></div>
+    <div class="stat"><b class="grad" data-count="1900" data-suffix="+">0</b><span>commits in 2026 across private projects</span></div>
+    <div class="stat"><b class="grad">E2E</b><span>model → API → infra → UI</span></div>
+  </div>
+
+  <!-- AI WORK -->
+  <section id="ai">
+    <div class="eyebrow reveal">01 · AI Engineering</div>
+    <h2 class="reveal">Speech &amp; LLM systems in production</h2>
+    <p class="sub reveal">Not demos. These systems answer real calls and real customers, built for low-resource Persian and run on our own GPUs.</p>
+
+    <div class="pipe reveal">
+      <div class="pipe-title"><h3>📞 Smart Voice Assistant · call pipeline</h3><span>one call, end to end</span></div>
+      <div class="flow">
+        <div class="node"><div class="k">☎️</div><b>SIP call</b><small>PJSUA2</small></div><div class="arrow"></div>
+        <div class="node"><div class="k">🎚️</div><b>VAD</b><small>Silero · ONNX</small></div><div class="arrow"></div>
+        <div class="node hl"><div class="k">🗣️</div><b>Persian ASR</b><small>w2v-BERT 600M<br>GPU</small></div><div class="arrow"></div>
+        <div class="node"><div class="k">🔎</div><b>Hybrid retrieval</b><small>BM25 + bge-m3<br>RRF</small></div><div class="arrow"></div>
+        <div class="node hl"><div class="k">🧠</div><b>LLM rerank</b><small>JSON-schema<br>+ confidence</small></div><div class="arrow"></div>
+        <div class="node"><div class="k">🔊</div><b>Answer / handoff</b><small>audio · human</small></div>
+      </div>
+    </div>
+
+    <div class="ai-grid">
+      <article class="card hero-card span4 flex reveal">
+        <div class="meta"><span class="tagl t-speech">Speech · Model training</span><span class="big-num">[01]</span></div>
+        <h3>Persian Speech Recognition (ASR)</h3>
+        <p>A Persian speech-to-text model fine-tuned from Meta's <b style="color:var(--text)">w2v-BERT 2.0</b> with a CTC head, trained on our own collected and cleaned dataset and served as a GPU microservice for production workloads.</p>
+        <div class="kpi"><div><b class="grad">~600M</b><span>parameters</span></div><div><b class="grad">24</b><span>transformer layers</span></div><div><b class="grad">GPU</b><span>dockerized inference</span></div></div>
+        <ul>
+          <li><b>Data pipeline</b>: recording, cleaning and transcript alignment for a low-resource language</li>
+          <li><b>FireRedVAD</b> segmentation in front of the model for long audio</li>
+          <li><b>Secure ASR gateway</b>: HMAC-SHA256 signed requests, per-key quotas, rate and concurrency limits, encrypted key store, admin panel</li>
+        </ul>
+        <div class="chips"><span class="chip">PyTorch</span><span class="chip">HF Transformers</span><span class="chip">w2v-BERT 2.0</span><span class="chip">CTC</span><span class="chip">FastAPI</span><span class="chip">CUDA</span><span class="chip">Docker</span></div>
+      </article>
+
+      <article class="card span2 flex reveal">
+        <div class="meta"><span class="tagl t-speech">Speech · TTS</span><span class="big-num">[02]</span></div>
+        <h3>Persian Text-to-Speech</h3>
+        <p>Trained a custom Persian TTS voice on rented H100 GPUs and packaged it as a lightweight HTTP service. Weights are mounted read-only, with CPU and GPU images and hot-swapping with ASR on a shared GPU.</p>
+        <div class="chips" style="margin-top:18px"><span class="chip">TTS</span><span class="chip">H100</span><span class="chip">RunPod</span><span class="chip">Docker</span></div>
+      </article>
+
+      <article class="card span3 flex reveal">
+        <div class="meta"><span class="tagl t-speech">Voice bot</span><span class="big-num">[03]</span></div>
+        <h3>Smart Voice Assistant</h3>
+        <p>A phone bot that answers support calls: it listens, matches the caller's question to an approved FAQ and plays the recorded answer, or hands the call to a human operator.</p>
+        <ul>
+          <li><b>529 commits</b>: SIP stack, VAD, ASR, LLM intent classification</li>
+          <li><b>Eval-driven</b>: 500+ question test sets, model comparisons, tests that keep the catalog consistent</li>
+          <li>Next.js dashboard, Kibana call analytics, <b>offline deployment</b> to customer servers</li>
+        </ul>
+        <div class="chips"><span class="chip">PJSUA2</span><span class="chip">Silero VAD</span><span class="chip">Ollama</span><span class="chip">Elasticsearch</span><span class="chip">Next.js</span></div>
+      </article>
+
+      <article class="card span3 flex reveal">
+        <div class="meta"><span class="tagl t-llm">LLM · RAG</span><span class="big-num">[04]</span></div>
+        <h3>Multi-tenant RAG Chatbot Platform</h3>
+        <p>A configurable RAG platform: one deployment serves many organizations, each with its own bots, data, models and branding. In production for <b style="color:var(--text)">mes3.ir</b>, a copper and silver trading platform.</p>
+        <ul>
+          <li>Layered answers: <b>approved FAQ → cited RAG → human handoff</b></li>
+          <li>Tool calling, vision (screenshot support), SSRF-safe HTTP tools</li>
+          <li>RBAC, TOTP 2FA, audit log and PII masking; clustering of unanswered questions into new FAQs</li>
+        </ul>
+        <div class="chips"><span class="chip">FastAPI</span><span class="chip">pgvector</span><span class="chip">bge-m3</span><span class="chip">arq</span><span class="chip">MinIO</span><span class="chip">Next.js</span><span class="chip">Preact</span></div>
+      </article>
+
+      <article class="card span3 flex reveal">
+        <div class="meta"><span class="tagl t-llm">Retrieval · Evals</span><span class="big-num">[05]</span></div>
+        <h3>FAQ Core &amp; Voice Chat</h3>
+        <p>A shared retrieval core for the voice and text bots: Persian normalization, lexical + dense hybrid retrieval with reciprocal rank fusion, and an LLM policy layer that can never invent an answer.</p>
+        <ul>
+          <li>Benchmarked embedding models and LLM rerankers on a frozen test split</li>
+          <li>Embeddable chat widget with voice input via the in-house ASR</li>
+        </ul>
+        <div class="chips"><span class="chip">RRF</span><span class="chip">Embeddings</span><span class="chip">OpenRouter</span><span class="chip">uv</span><span class="chip">pytest</span></div>
+      </article>
+
+      <article class="card span3 flex reveal">
+        <div class="meta"><span class="tagl t-sec">Security · AI</span><span class="big-num">[06]</span></div>
+        <h3>AI-assisted DDoS Detection Platform</h3>
+        <p>A high-throughput network traffic analysis and mitigation platform with a modular data plane, detection, policy and mitigation engines, and ML-based traffic classification.</p>
+        <div class="chips" style="margin-top:18px"><span class="chip">Go</span><span class="chip">eBPF / XDP</span><span class="chip">PyTorch</span><span class="chip">scikit-learn</span><span class="chip">Prometheus</span><span class="chip">K8s</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="eyebrow reveal">02 · Product Engineering</div>
+    <h2 class="reveal">Backends that run real businesses</h2>
+    <p class="sub reveal">Full products I architected and shipped, usually end to end: API, data model, background jobs, admin panels and the Docker infrastructure, often deployed fully offline.</p>
+
+    <div class="filters reveal" role="tablist">
+      <button class="on" data-f="all">All</button>
+      <button data-f="commerce">Commerce</button>
+      <button data-f="saas">SaaS</button>
+      <button data-f="data">Data &amp; AI</button>
+    </div>
+
+    <div class="prod-grid">
+      <div class="prod reveal" data-c="commerce"><div class="ic">🛍️</div><h4>Samahijab · E-commerce</h4><p>Online store with installment payments, POS and brand contracts. Migrated from a Django monolith to a Django API + Next.js frontend. 625+ commits.</p><div class="chips"><span class="chip">Django</span><span class="chip">Next.js</span><span class="chip">Celery</span><span class="chip">JWT</span></div></div>
+      <div class="prod reveal" data-c="data"><div class="ic">🚗</div><h4>Ecupars · Automotive ECU Platform</h4><p>Car diagnostics and ECU platform with subscriptions, a Telegram bot bridge and a ClickHouse pipeline for behavioural analytics and user segmentation.</p><div class="chips"><span class="chip">Django</span><span class="chip">ClickHouse</span><span class="chip">MinIO</span><span class="chip">Telegram</span></div></div>
+      <div class="prod reveal" data-c="commerce"><div class="ic">🎬</div><h4>Nazlix · Video Platform</h4><p>Content platform with its own video processing stack (API + workers), Celery jobs and a Next.js site. Versioned images and offline builds.</p><div class="chips"><span class="chip">Django</span><span class="chip">Celery</span><span class="chip">Video</span><span class="chip">Next.js</span></div></div>
+      <div class="prod reveal" data-c="data"><div class="ic">📈</div><h4>Pishbino · Market Intelligence</h4><p>Stock and options analytics with an AI chat gateway and token-based subscription queueing, split into user, billing and analytics services.</p><div class="chips"><span class="chip">Django</span><span class="chip">Postgres</span><span class="chip">Redis</span><span class="chip">LLM gateway</span></div></div>
+      <div class="prod reveal" data-c="saas"><div class="ic">🏋️</div><h4>GymPlus · Gym Management</h4><p>Gym platform with coaching, training and nutrition plans, billing, a store and notifications, plus a full admin panel. 250+ commits, tested and localized.</p><div class="chips"><span class="chip">Django</span><span class="chip">DRF</span><span class="chip">pytest</span><span class="chip">i18n</span></div></div>
+      <div class="prod reveal" data-c="saas"><div class="ic">☕</div><h4>Menubaz · Digital Menus</h4><p>QR menu SaaS for cafés and restaurants with ads, events, notifications and app-update management.</p><div class="chips"><span class="chip">Django</span><span class="chip">Workers</span><span class="chip">Nginx</span></div></div>
+      <div class="prod reveal" data-c="saas"><div class="ic">💇</div><h4>Salonify · Booking</h4><p>Salon booking platform: owner panel, schedules, time slots, payment modes and reminders, plus a customer booking flow.</p><div class="chips"><span class="chip">Django</span><span class="chip">Vite</span><span class="chip">React</span></div></div>
+      <div class="prod reveal" data-c="saas"><div class="ic">🧾</div><h4>Hesab · Accounting</h4><p>RTL accounting app for small businesses: invoices with verifiable QR codes, inventory, cheques, Jalali-date reports and Excel/PDF export.</p><div class="chips"><span class="chip">FastAPI</span><span class="chip">Caddy</span><span class="chip">PDF</span></div></div>
+      <div class="prod reveal" data-c="saas"><div class="ic">📦</div><h4>Farah · Offline-first Deploy</h4><p>FastAPI + Next.js + mobile app with fully air-gapped deployment: vendored deps, on-server builds, versioned releases and one-command rollback.</p><div class="chips"><span class="chip">FastAPI</span><span class="chip">Next.js</span><span class="chip">Air-gapped</span></div></div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="eyebrow reveal">03 · Toolbox</div>
+    <h2 class="reveal">What I build with</h2>
+    <p class="sub reveal">Python first, pragmatic everywhere else.</p>
+    <div class="stack">
+      <div class="st reveal"><h4>🧠 AI / ML</h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">Transformers</span><span class="chip">ASR / TTS</span><span class="chip">RAG</span><span class="chip">Embeddings</span><span class="chip">pgvector</span><span class="chip">vLLM</span><span class="chip">Ollama</span><span class="chip">OpenRouter</span><span class="chip">Evals</span></div></div>
+      <div class="st reveal"><h4>⚙️ Backend</h4><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Django / DRF</span><span class="chip">SQLAlchemy</span><span class="chip">Celery</span><span class="chip">arq</span><span class="chip">Go</span></div></div>
+      <div class="st reveal"><h4>🗄️ Data</h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">ClickHouse</span><span class="chip">Elasticsearch</span><span class="chip">MinIO / S3</span><span class="chip">MySQL</span></div></div>
+      <div class="st reveal"><h4>🚀 Infra &amp; Front</h4><div class="chips"><span class="chip">Docker</span><span class="chip">Nginx</span><span class="chip">Caddy</span><span class="chip">Linux</span><span class="chip">GPU servers</span><span class="chip">Kubernetes</span><span class="chip">Next.js</span><span class="chip">TypeScript</span></div></div>
+    </div>
+
+    <div class="princ" style="margin-top:44px">
+      <div class="pr reveal"><b>Evaluate before you ship</b><p>Frozen test splits, model comparisons and regression checks, so AI quality is a number and not a feeling.</p></div>
+      <div class="pr reveal"><b>Secure by default</b><p>Signed requests, RBAC, 2FA, secret scanning and fail-closed configs. Security is designed in from the start.</p></div>
+      <div class="pr reveal"><b>Runs anywhere, even offline</b><p>Reproducible Docker builds, vendored dependencies and one-command updates and rollbacks for air-gapped servers.</p></div>
+    </div>
+  </section>
+
+  <!-- OSS -->
+  <section id="oss">
+    <div class="eyebrow reveal">04 · Open Source</div>
+    <h2 class="reveal">On GitHub</h2>
+    <p class="sub reveal">Most of my work lives in private company repositories. These are public.</p>
+    <div class="oss">
+      <a class="repo reveal" href="https://github.com/alireza-pargol/iframe" target="_blank" rel="noopener"><b>📦 iframe</b><p>Embeddable AI chatbot widget with a JS SDK, using a single script tag.</p><span class="lang"><i style="background:#3178c6"></i>TypeScript</span></a>
+      <a class="repo reveal" href="https://github.com/alireza-pargol/Fastapi" target="_blank" rel="noopener"><b>📦 Fastapi</b><p>REST API with JWT auth, Redis caching, PostgreSQL and Docker.</p><span class="lang"><i style="background:#3572a5"></i>Python</span></a>
+      <a class="repo reveal" href="https://github.com/alireza-pargol/dify" target="_blank" rel="noopener"><b>📦 dify</b><p>Fork of Dify, the open-source platform for agentic LLM workflows.</p><span class="lang"><i style="background:#3178c6"></i>TypeScript</span></a>
+      <a class="repo reveal" href="https://github.com/alireza-pargol/Django" target="_blank" rel="noopener"><b>📦 Django</b><p>Task management backend built with Django.</p><span class="lang"><i style="background:#3572a5"></i>Python</span></a>
+      <a class="repo reveal" href="https://github.com/alireza-pargol/pdf_module" target="_blank" rel="noopener"><b>📦 pdf_module</b><p>Extract tables and images from PDFs and render pages to images.</p><span class="lang"><i style="background:#3572a5"></i>Python</span></a>
+      <a class="repo reveal" href="https://github.com/alireza-pargol?tab=repositories" target="_blank" rel="noopener"><b>→ All repositories</b><p>Browse everything on my GitHub profile.</p><span class="lang">github.com/alireza-pargol</span></a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact reveal">
+      <div class="eyebrow" style="justify-content:center">05 · Contact</div>
+      <h2>Let's build something that talks back.</h2>
+      <p>Working on speech AI, LLM products or a backend that needs to scale? I'm open to roles and collaborations in Germany, the EU and remotely.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:a.r.pargol@gmail.com">✉️ a.r.pargol@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/alireza-pargol/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="y"></span> Alireza Pargol</span><span class="mono">built by hand · hosted on GitHub Pages</span></div>
+</footer>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// reveal + counters
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(el => {
+    const end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), d = reduce ? 0 : 1400;
+    const step = t => { const p = d ? Math.min((t - t0) / d, 1) : 1; el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString('en') + suf; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  io.unobserve(e.target);
+}), {threshold: .12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// card spotlight
+document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+  c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+}));
+
+// filters
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.prod').forEach(p => p.classList.toggle('hide', b.dataset.f !== 'all' && p.dataset.c !== b.dataset.f));
+}));
+
+// live "transcription"
+const lines = ['سلام، وقت بخیر! چطور می‌تونم کمکتون کنم؟', 'قیمت لحظه‌ای مس امروز چنده؟', 'می‌خوام با یک کارشناس صحبت کنم.', 'رمز عبورم رو فراموش کردم.'];
+const fa = document.getElementById('fa'), conf = document.getElementById('conf');
+let li = 0;
+function type() {
+  const s = lines[li++ % lines.length]; let i = 0;
+  conf.textContent = (0.93 + Math.random() * 0.06).toFixed(2);
+  const t = setInterval(() => { fa.textContent = s.slice(0, ++i); if (i >= s.length) { clearInterval(t); setTimeout(type, 2200); } }, reduce ? 0 : 55);
+}
+type();
+
+// waveform
+const cv = document.getElementById('wave'), ctx = cv.getContext('2d');
+function size() { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+size(); addEventListener('resize', size);
+function draw(t) {
+  const w = cv.clientWidth, h = cv.clientHeight, n = Math.floor(w / 5);
+  ctx.clearRect(0, 0, w, h);
+  const g = ctx.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#8b5cf6'); g.addColorStop(.5, '#3b82f6'); g.addColorStop(1, '#22d3ee');
+  ctx.fillStyle = g;
+  for (let i = 0; i < n; i++) {
+    const x = i / n, env = Math.sin(x * Math.PI);
+    const a = (Math.sin(i * .55 + t / 180) * .5 + Math.sin(i * .21 - t / 260) * .35 + Math.sin(i * 1.3 + t / 90) * .15);
+    const bh = Math.max(3, Math.abs(a) * env * h * .95);
+    ctx.beginPath(); ctx.roundRect(i * 5, (h - bh) / 2, 3, bh, 1.5); ctx.fill();
+  }
+  if (!reduce) requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
